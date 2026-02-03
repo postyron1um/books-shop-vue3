@@ -1,0 +1,52 @@
+@import './normalize.css';
+@import './_variables.scss';
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: 'Merriweather', serif;
+  background: #f9f7f2;
+  font-size: 1.6rem;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+html {
+  font-size: 62.5%;
+
+  @media (max-width: 1200px) {
+    font-size: 56.25%;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 50%;
+  }
+}
+
+#main {
+  max-width: 1280px;
+  width: 100%;
+
+  margin: 0 auto;
+}
