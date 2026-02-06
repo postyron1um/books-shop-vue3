@@ -4,12 +4,13 @@
       <img :src="book?.cover" alt="Обложка книги" class="book-card__image" />
 
       <div class="book-card__actions">
-        <BaseButton variant="forest" class="">
+        <slot name="actions"></slot>
+        <!-- <BaseButton variant="forest" >
           <ShoppingCart />
         </BaseButton>
         <BaseButton class="" variant="plain">
-          <Heart />
-        </BaseButton>
+          <Heart class="heart-icon"/>
+        </BaseButton> -->
       </div>
     </div>
 
@@ -65,7 +66,7 @@ defineProps<IProps>()
     padding: 0 10px;
 
     position: absolute;
-    bottom: 0;
+    bottom: 5px;
 
     right: 0;
     width: 100%;
@@ -112,5 +113,9 @@ defineProps<IProps>()
     font-weight: 700;
     font-size: 2rem;
   }
+}
+
+.heart-icon {
+  color: #fff;
 }
 </style>

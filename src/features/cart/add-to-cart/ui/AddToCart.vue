@@ -2,7 +2,7 @@
   <div class="add-to-cart">
     <BaseCounter v-model="quantity" :max="stock" size="lg" class="counter" />
 
-    <BaseButton @click="handleAddToCart" variant="forest" class="add-to-cart-btn">
+    <BaseButton @click.stop.prevent="handleAddToCart" variant="forest" class="add-to-cart-btn">
       <ShoppingCart /><span>В корзину</span>
     </BaseButton>
   </div>
@@ -32,7 +32,6 @@ const handleAddToCart = () => {
     count: quantity.value,
   })
 
-  console.log(cartStore.books)
 }
 </script>
 

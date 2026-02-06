@@ -1,10 +1,5 @@
 <template>
-  <button
-    :type="type"
-    :disabled="disabled"
-    :class="['btn', variantClass]"
-    @click="$emit('click', $event)"
-  >
+  <button :type="type" :disabled="disabled" :class="['btn', variantClass, `btn-size--${size}`, {'btn-fullwidth': fullWidth}]">
     <slot />
   </button>
 </template>
@@ -12,13 +7,22 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+type ButtonSize = 'sm' | 'md' | 'lg'
+
 interface Props {
   type?: 'button' | 'submit' | 'reset'
   variant?: 'primary' | 'secondary' | 'danger' | 'forest' | 'outline' | 'plain'
   disabled?: boolean
+  size?: ButtonSize
+  fullWidth?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  size: 'md',
+  variant: 'primary',
+  type: 'button',
+  fullWidth: false,
+})
 
 const variantClass = computed(() => {
   switch (props.variant) {
@@ -40,12 +44,53 @@ const variantClass = computed(() => {
 
 <style scoped lang="scss">
 .btn {
-  padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  --btn-padding-y: 0.75rem;
+  --btn-padding-x: 1.25rem;
+  --btn-font-size: 1.6rem;
+  --btn-min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  min-height: var(--btn-min-height);
+
+  font-size: var(--btn-font-size);
+  line-height: 1;
   font-weight: 500;
+
+  border-radius: 0.75rem;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.1s;
 }
+
+/* ========= SIZES ========= */
+
+.btn-size--sm {
+  --btn-padding-y: 0.5rem;
+  --btn-padding-x: 0.75rem;
+  // --btn-font-size: 0.875rem;
+  --btn-min-height: 32px;
+}
+
+.btn-size--md {
+  --btn-padding-y: 0.75rem;
+  --btn-padding-x: 1.25rem;
+  // --btn-font-size: 1rem;
+  --btn-min-height: 40px;
+}
+
+.btn-size--lg {
+  --btn-padding-y: 1rem;
+  --btn-padding-x: 1.75rem;
+  --btn-font-size: 2rem;
+  --btn-min-height: 48px;
+}
+
 .btn-primary {
   background-color: #3b82f6;
   color: white;
@@ -86,6 +131,13 @@ const variantClass = computed(() => {
   border: 1px solid;
 }
 
-.btn-plain {
+.btn-sm {
+  --btn-padding-y: 0.5rem;
+  --btn-padding-x: 1rem;
+}
+
+
+.btn-fullwidth {
+  width: 100%;
 }
 </style>

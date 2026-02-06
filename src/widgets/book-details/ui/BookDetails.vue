@@ -29,7 +29,7 @@ import BookAttributes from '@/entities/book/ui/BookAttributes.vue'
 import BookDescription from '@/entities/book/ui/BookDescription.vue'
 import BookImage from '@/entities/book/ui/BookImage.vue'
 import BookInfo from '@/entities/book/ui/BookInfo.vue'
-import AddToCart from '@/features/add-to-cart/ui/AddToCart.vue'
+import AddToCart from '@/features/cart/add-to-cart/ui/AddToCart.vue'
 import ReadSample from '@/features/read-sample/ui/ReadSample.vue'
 import ToggleWishlist from '@/features/toggle-wishlist/ui/ToggleWishlist.vue'
 

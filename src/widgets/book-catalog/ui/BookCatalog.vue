@@ -20,7 +20,11 @@
           :to="{ name: 'book-details', params: { genre: book.genre, slug: book.slug } }"
           class="card-wrapper"
         >
-          <BookCard :book="book" />
+          <BookCard :book="book">
+            <template #actions>
+              <AddToCartButton :book />
+            </template>
+          </BookCard>
         </RouterLink>
       </div>
 
@@ -42,13 +46,13 @@ import ClearFiltersButton from '@/features/clear-filters/ui/ClearFiltersButton.v
 import { useBookFilters } from '@/entities/book'
 import { fetchBooks } from '@/entities/book/api'
 import { useRouter } from 'vue-router'
+import AddToCartButton from '@/features/cart/add-to-cart/ui/AddToCartButton.vue'
 
 const router = useRouter()
 const books = ref<IBook[]>([])
 
 const { filteredBooks, sortBy, priceRange, selectedGenres, hasActiveFilters, clearAllFilters } =
   useBookFilters(books)
-
 
 onMounted(async () => {
   const res = await fetchBooks()

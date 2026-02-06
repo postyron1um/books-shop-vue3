@@ -1,5 +1,5 @@
 <template>
-  <div class="price" :class="[`price--${size}`]">$ {{ value }}</div>
+  <div v-if="value" class="price" :class="[`price--${size}`]">$ {{ value }}</div>
 </template>
 
 <script setup lang="ts">

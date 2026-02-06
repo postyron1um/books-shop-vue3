@@ -14,4 +14,9 @@ export const routes: Array<RouteRecordRaw> = [
     name: 'book-details',
     component: () => import('./book-details/ui/BookDetailsPage.vue')
   },
+  {
+    path: '/cart',
+    name: 'cart',
+    component: () => import('./book-cart/ui/BookCartPage.vue')
+  }
 ]

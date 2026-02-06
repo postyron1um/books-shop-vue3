@@ -9,7 +9,7 @@
 import { fetchBookBySlug } from '@/entities/book/api'
 import type { IBook } from '@/entities/book/model/types'
 import BaseBreadcrumb from '@/shared/component/ui/BaseBreadcrumb.vue'
-import BookDetails from '@/widgets/book-catalog/book-details/ui/BookDetails.vue'
+import BookDetails from '@/widgets/book-details/ui/BookDetails.vue'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
